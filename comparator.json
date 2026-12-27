@@ -4,5 +4,10 @@
   "theorem_names": [
     "Erdos1147.erdos_1147.variants.almost_every"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
