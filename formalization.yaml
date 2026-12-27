@@ -1,26 +1,87 @@
-schema_version: "0.4"
-title: "Konieczny's Theorem (2016): Recurrence Sets Are Almost Never Asymptotic Additive Bases of Order 2 (Erdős Problem 1147)"
-description: >
-  Lean 4 formalization by Gemini Neon of Jakub Konieczny's theorem (2016)
-  (Erdos1147.erdos_1147.variants.almost_every from google-deepmind/formal-conjectures):
-  for any sequence ε : ℕ → ℝ tending to 0, for almost every α > 0, the recurrence set
-  {n ≥ 1 | ‖α n²‖ < ε(n)} is not an asymptotic additive basis of order 2. Proved via
-  Lebesgue density on coprime odd-odd rational approximation intervals combined with
-  an elementary quadratic-difference obstruction mod 1.
-authors:
-  - name: "Hong Haomiao (洪浩淼)"
-    github: "dumbjack"
-    email: "281856524+dumbjack@users.noreply.github.com"
-  - name: "Gemini Neon"
-    role: "AI formalization"
-source:
-  repository: "https://github.com/google-deepmind/formal-conjectures"
-  file: "FormalConjectures/ErdosProblems/1147.lean"
-  theorems:
-    - "Erdos1147.erdos_1147.variants.almost_every"
-references:
-  - "J. Konieczny, Sets of recurrence as bases for the positive integers, Acta Arith. 174 (2016), 309–338 (arXiv:1504.02410)."
-  - "R. C. Vaughan, On the number of solutions of the equation p = a + n_1^k + n_2^k + ... + n_s^k, or Erdős Problem #1147 ([Va99])."
-lean_version: "leanprover/lean4:v4.36.0"
-mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-license: "Apache-2.0"
+version: v0.4
+project:
+  name: 'Konieczny''s Theorem (2016): Recurrence Sets Are Almost Never Asymptotic
+    Additive Bases of Order 2 (Erdős Problem 1147)'
+  description: 'Lean 4 formalization by Gemini Neon of Jakub Konieczny''s theorem
+    (2016) (Erdos1147.erdos_1147.variants.almost_every from google-deepmind/formal-conjectures):
+    for any sequence ε : ℕ → ℝ tending to 0, for almost every α > 0, the recurrence
+    set {n ≥ 1 | ‖α n²‖ < ε(n)} is not an asymptotic additive basis of order 2. Proved
+    via Lebesgue density on coprime odd-odd rational approximation intervals combined
+    with an elementary quadratic-difference obstruction mod 1.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  - math.DS
+  msc2020:
+  - 11B13
+  - 37A44
+sources:
+- title: Sets of recurrence as bases for the positive integers
+  authors:
+  - Jakub Konieczny
+  location: https://arxiv.org/abs/1504.02410
+  type: paper
+  relationship: formalizes
+  note: J. Konieczny, Sets of recurrence as bases for the positive integers, Acta
+    Arith. 174 (2016), 309–338 (arXiv:1504.02410).
+- title: 'Erdős Problem #1147'
+  authors:
+  - Thomas Bloom
+  location: https://www.erdosproblems.com/1147
+  type: other
+  relationship: background
+  note: 'R. C. Vaughan, On the number of solutions of the equation p = a + n_1^k +
+    n_2^k + ... + n_s^k, or Erdős Problem #1147 ([Va99]).'
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1147.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1147.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): Erdos1147.erdos_1147.variants.almost_every.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1147.lean
+  relationship: adapts
+  note: Adapted the statement(s) of Erdos1147.erdos_1147.variants.almost_every for
+    the standalone challenge.
+status:
+  scope: 'Lean 4 formalization by Gemini Neon of Jakub Konieczny''s theorem (2016)
+    (Erdos1147.erdos_1147.variants.almost_every from google-deepmind/formal-conjectures):
+    for any sequence ε : ℕ → ℝ tending to 0, for almost every α > 0, the recurrence
+    set {n ≥ 1 | ‖α n²‖ < ε(n)} is not an asymptotic additive basis of order 2. Proved
+    via Lebesgue density on coprime odd-odd rational approximation intervals combined
+    with an elementary quadratic-difference obstruction mod 1.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos1147
+  statements:
+  - name: erdos_1147.variants.almost_every
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/1147.lean.
